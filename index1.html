@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师人工智能素养 Q方法调研问卷</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .desc {
+            background: #eef5ff;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            color: #34495e;
+        }
+        /* 分值区域布局 */
+        .score-wrap {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 8px;
+            margin: 30px 0;
+        }
+        .score-box {
+            border: 2px solid #3498db;
+            border-radius: 6px;
+            min-height: 220px;
+            padding: 10px;
+            background: #f8fbff;
+        }
+        .score-title {
+            text-align: center;
+            font-weight: bold;
+            color: #2980b9;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #cce5ff;
+            margin-bottom: 10px;
+        }
+        .item-tag {
+            display: inline-block;
+            background: #3498db;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin: 3px;
+            font-size: 14px;
+            cursor: move;
+        }
+        /* 原始语句列表 */
+        .item-list {
+            margin: 30px 0;
+        }
+        .item-list h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .item-row {
+            padding: 6px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 15px;
+        }
+        /* 按钮区域 */
+        .btn-group {
+            text-align: center;
+            margin: 30px 0;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        #exportBtn {
+            background: #27ae60;
+            color: #fff;
+        }
+        #resetBtn {
+            background: #e74c3c;
+            color: #fff;
+        }
+        #resultText {
+            width: 100%;
+            height: 200px;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>基于Q方法的教师人工智能素养调研</h1>
+        <div class="desc">
+            <p>您好！本次调研为学术研究，数据仅用于课题分析，请结合自身认知、教学实际，将下方25条语句序号，拖拽至对应分值区域。</p>
+            <p>分值说明：<strong>-4（最不重要）→ 0（中立）→ +4（最重要）</strong>，作答时长约10-15分钟。</p>
+        </div>
+
+        <!-- 分值分区：-4 ~ 4 -->
+        <div class="score-wrap">
+            <div class="score-box" data-score="-4">
+                <div class="score-title">-4<br>最不重要</div>
+            </div>
+            <div class="score-box" data-score="-3">
+                <div class="score-title">-3</div>
+            </div>
+            <div class="score-box" data-score="-2">
+                <div class="score-title">-2</div>
+            </div>
+            <div class="score-box" data-score="-1">
+                <div class="score-title">-1</div>
+            </div>
+            <div class="score-box" data-score="0">
+                <div class="score-title">0<br>中立</div>
+            </div>
+            <div class="score-box" data-score="1">
+                <div class="score-title">1</div>
+            </div>
+            <div class="score-box" data-score="2">
+                <div class="score-title">2</div>
+            </div>
+            <div class="score-box" data-score="3">
+                <div class="score-title">3</div>
+            </div>
+            <div class="score-box" data-score="4">
+                <div class="score-title">4<br>最重要</div>
+            </div>
+        </div>
+
+        <!-- 25条调研语句 -->
+        <div class="item-list">
+            <h3>待分类语句（请记住序号，拖拽到上方对应分值区）：</h3>
+            <div class="item-row">1 积极主动学习新技术</div>
+            <div class="item-row">2 有毅力克服AI使用的困难并持续探索</div>
+            <div class="item-row">3 理解AI影响下教师角色的变化</div>
+            <div class="item-row">4 了解AI存在的数据隐私风险</div>
+            <div class="item-row">5 批判地看待AI所生成内容的准确性和立场</div>
+            <div class="item-row">6 理解AI在教育中的价值与应用</div>
+            <div class="item-row">7 具备一定的AI相关知识</div>
+            <div class="item-row">8 主动参与AI相关的专业发展活动</div>
+            <div class="item-row">9 利用AI进行专业学习与发展</div>
+            <div class="item-row">10 利用AI与其他教师开展协作</div>
+            <div class="item-row">11 利用AI增强与学生、家长等相关人员的沟通</div>
+            <div class="item-row">12 利用AI进行教学设计</div>
+            <div class="item-row">13 使用AI获取、开发和管理教学资源</div>
+            <div class="item-row">14 在课堂中融合AI技术激发学生兴趣</div>
+            <div class="item-row">15 利用AI分析并改进教学</div>
+            <div class="item-row">16 使用AI辅助课堂活动组织与管理</div>
+            <div class="item-row">17 使用AI支持学生自主学习</div>
+            <div class="item-row">18 使用AI进行课前学情分析</div>
+            <div class="item-row">19 使用AI进行学习过程数据的记录与分析</div>
+            <div class="item-row">20 使用AI辅助进行学生学习成果评价</div>
+            <div class="item-row">21 使用AI发现与解决教学与研究问题</div>
+            <div class="item-row">22 引导学生正确认识和使用AI</div>
+            <div class="item-row">23 利用AI促进学生的高阶能力发展</div>
+            <div class="item-row">24 利用AI基于学生差异进行个性化教学</div>
+            <div class="item-row">25 利用AI辅助学生心理健康和道德发展</div>
+        </div>
+
+        <div class="btn-group">
+            <button id="exportBtn">导出我的作答结果</button>
+            <button id="resetBtn">清空所有分类（重新作答）</button>
+        </div>
+
+        <textarea id="resultText" placeholder="点击上方【导出我的作答结果】，结果将展示在此处，可全选复制保存..."></textarea>
+    </div>
+
+    <script>
+        // 开启拖拽功能
+        const scoreBoxes = document.querySelectorAll('.score-box');
+        let dragItem = null;
+
+        // 生成序号标签（可拖拽）
+        function createTag(num) {
+            const tag = document.createElement('span');
+            tag.className = 'item-tag';
+            tag.draggable = true;
+            tag.textContent = num;
+            // 拖拽开始
+            tag.addEventListener('dragstart', e => {
+                dragItem = tag;
+                e.dataTransfer.setData('text', num);
+            });
+            return tag;
+        }
+
+        // 初始化：生成1-25可拖拽标签
+        window.onload = function() {
+            const allNums = Array.from({length:25}, (_,i)=>i+1);
+            // 默认不预置，由用户手动拖拽
+        };
+
+        // 拖拽放置
+        scoreBoxes.forEach(box => {
+            box.addEventListener('dragover', e => e.preventDefault());
+            box.addEventListener('drop', e => {
+                e.preventDefault();
+                const num = e.dataTransfer.getData('text');
+                const tag = createTag(num);
+                box.appendChild(tag);
+            });
+        });
+
+        // 导出结果
+        document.getElementById('exportBtn').addEventListener('click', function(){
+            let res = "教师AI素养Q方法调研作答结果：\n";
+            const scores = [-4,-3,-2,-1,0,1,2,3,4];
+            scores.forEach(score => {
+                const box = document.querySelector(`.score-box[data-score="${score}"]`);
+                const tags = box.querySelectorAll('.item-tag');
+                const nums = Array.from(tags).map(t=>t.textContent).join('、');
+                res += `分值${score}：${nums || "无"}\n`;
+            });
+            document.getElementById('resultText').value = res;
+            alert("结果已生成，请复制文本框内容保存！");
+        });
+
+        // 重置清空
+        document.getElementById('resetBtn').addEventListener('click', function(){
+            if(confirm("确定要清空所有分类，重新作答吗？")){
+                scoreBoxes.forEach(box => {
+                    const title = box.querySelector('.score-title');
+                    box.innerHTML = "";
+                    box.appendChild(title);
+                });
+                document.getElementById('resultText').value = "";
+            }
+        });
+    </script>
+</body>
+</html>
